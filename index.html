@@ -1,28 +1,61 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Responsividade -->
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+
+  <!-- Evita problemas de escala em alguns navegadores -->
+  <meta name="theme-color" content="#160b12">
+
   <title>Lucas ❤️ Mayara</title>
-  <link rel="stylesheet" href="style.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./style.css">
 </head>
+
 <body class="intro-active">
+
+  <!-- Corações animados -->
   <div class="hearts" id="hearts"></div>
 
-  <!-- Coloque sua música nesta pasta com o nome musica.mp3 -->
+  <!-- Música -->
   <audio id="backgroundMusic" loop preload="auto">
-    <source src="music.mp3" type="audio/mpeg">
+    <source src="./music.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
   </audio>
 
+
   <main>
+
+    <!-- =========================
+         TELA INICIAL
+    ========================== -->
+
     <section class="hero" id="inicio">
+
       <div class="hero-inner">
+
         <div class="photo-card hero-photo">
-          <img src="foto.jpg" alt="Lucas e Mayara">
+          <img
+            src="./foto.jpg"
+            alt="Lucas e Mayara"
+          >
         </div>
 
-        <p class="eyebrow">Uma história que começou em</p>
-        <h1>Lucas <span>❤️</span> Mayara</h1>
+        <p class="eyebrow">
+          Uma história que começou em
+        </p>
+
+        <h1>
+          Lucas <span>❤️</span> Mayara
+        </h1>
+
         <h2>10.10.2025</h2>
 
         <div class="counter">
@@ -30,69 +63,265 @@
           <span>dias de história ❤️</span>
         </div>
 
-        <button id="startButton">Descobrir nossa história ✨</button>
+        <button
+          id="startButton"
+          type="button"
+        >
+          Descobrir nossa história ✨
+        </button>
+
       </div>
+
     </section>
 
-    <section class="story hidden" id="story">
+
+    <!-- =========================
+         NOSSA HISTÓRIA
+    ========================== -->
+
+    <section
+      class="story hidden"
+      id="story"
+    >
+
       <div class="section-wrap">
-        <p class="eyebrow">Nossa história em números</p>
-        <h2 class="section-title">Uma conversa. Milhares de momentos. ❤️</h2>
+
+        <p class="eyebrow">
+          Nossa história em números
+        </p>
+
+        <h2 class="section-title">
+          Uma conversa. Milhares de momentos. ❤️
+        </h2>
+
+
+        <!-- ESTATÍSTICAS -->
 
         <div class="stats">
-          <article class="stat-card"><span>💬</span><strong>95.750</strong><p>mensagens trocadas</p></article>
-          <article class="stat-card"><span>🗣️</span><strong>51.179</strong><p>mensagens do Lucas</p></article>
-          <article class="stat-card"><span>💕</span><strong>44.571</strong><p>mensagens da Mayara</p></article>
+
+          <article class="stat-card">
+            <span>💬</span>
+            <strong>95.750</strong>
+            <p>mensagens trocadas</p>
+          </article>
+
+          <article class="stat-card">
+            <span>🗣️</span>
+            <strong>51.179</strong>
+            <p>mensagens do Lucas</p>
+          </article>
+
+          <article class="stat-card">
+            <span>💕</span>
+            <strong>44.571</strong>
+            <p>mensagens da Mayara</p>
+          </article>
+
         </div>
+
+
+        <!-- QUEM AMA MAIS -->
 
         <div class="winner">
-          <p>Quem disse mais “eu te amo”? ❤️</p>
+
+          <p>
+            Quem disse mais
+            “eu te amo”? ❤️
+          </p>
+
           <div class="versus">
-            <div><span>Lucas</span><strong>103</strong></div>
-            <b>VS</b>
-            <div class="champion"><span>Mayara 👑</span><strong>121</strong></div>
-          </div>
-          <h3>Mayara ama mais! ❤️🥰</h3>
-        </div>
 
-        <div class="fun-grid">
-          <div><span>🥹</span><p>Quem pediu mais desculpas?</p><strong>Lucas — 115</strong><small>Mayara — 19 😂</small></div>
-          <div><span>☀️</span><p>Quem deu mais bom dia?</p><strong>Mayara — 148</strong><small>Lucas — 108</small></div>
-          <div><span>🌙</span><p>Quem deu mais boa noite?</p><strong>Mayara — 167</strong><small>Lucas — 72</small></div>
-        </div>
-
-        <section class="gallery-section">
-          <p class="eyebrow">Nossos momentos ❤️</p>
-          <h2 class="section-title">Cada foto, uma lembrança.</h2>
-
-          <div class="gallery-shell">
-            <button class="gallery-arrow left" id="prevPhoto" aria-label="Foto anterior">‹</button>
-
-            <div class="gallery-viewport" id="galleryViewport">
-              <div class="gallery-track" id="galleryTrack">
-                <!-- As fotos são inseridas pelo JavaScript -->
-              </div>
+            <div>
+              <span>Lucas</span>
+              <strong>103</strong>
             </div>
 
-            <button class="gallery-arrow right" id="nextPhoto" aria-label="Próxima foto">›</button>
+            <b>VS</b>
+
+            <div class="champion">
+              <span>Mayara 👑</span>
+              <strong>121</strong>
+            </div>
+
           </div>
 
-          <div class="gallery-dots" id="galleryDots"></div>
-          <p class="gallery-hint">← Arraste para o lado ou use as setas →</p>
+          <h3>
+            Mayara ama mais! ❤️🥰
+          </h3>
+
+        </div>
+
+
+        <!-- ESTATÍSTICAS DIVERTIDAS -->
+
+        <div class="fun-grid">
+
+          <div>
+            <span>🥹</span>
+
+            <p>
+              Quem pediu mais desculpas?
+            </p>
+
+            <strong>
+              Lucas — 115
+            </strong>
+
+            <small>
+              Mayara — 19 😂
+            </small>
+          </div>
+
+
+          <div>
+            <span>☀️</span>
+
+            <p>
+              Quem deu mais bom dia?
+            </p>
+
+            <strong>
+              Mayara — 148
+            </strong>
+
+            <small>
+              Lucas — 108
+            </small>
+          </div>
+
+
+          <div>
+            <span>🌙</span>
+
+            <p>
+              Quem deu mais boa noite?
+            </p>
+
+            <strong>
+              Mayara — 167
+            </strong>
+
+            <small>
+              Lucas — 72
+            </small>
+          </div>
+
+        </div>
+
+
+        <!-- =========================
+             GALERIA
+        ========================== -->
+
+        <section class="gallery-section">
+
+          <p class="eyebrow">
+            Nossos momentos ❤️
+          </p>
+
+          <h2 class="section-title">
+            Cada foto, uma lembrança.
+          </h2>
+
+
+          <div class="gallery-shell">
+
+            <button
+              class="gallery-arrow left"
+              id="prevPhoto"
+              type="button"
+              aria-label="Foto anterior"
+            >
+              ‹
+            </button>
+
+
+            <div
+              class="gallery-viewport"
+              id="galleryViewport"
+            >
+
+              <div
+                class="gallery-track"
+                id="galleryTrack"
+              >
+                <!-- Fotos adicionadas pelo JavaScript -->
+              </div>
+
+            </div>
+
+
+            <button
+              class="gallery-arrow right"
+              id="nextPhoto"
+              type="button"
+              aria-label="Próxima foto"
+            >
+              ›
+            </button>
+
+          </div>
+
+
+          <div
+            class="gallery-dots"
+            id="galleryDots"
+          ></div>
+
+
+          <p class="gallery-hint">
+            ← Arraste para o lado ou use as setas →
+          </p>
+
         </section>
+
+
+        <!-- =========================
+             MENSAGEM FINAL
+        ========================== -->
 
         <section class="final-message">
+
           <div class="photo-card final-photo">
-            <img src="foto.jpg" alt="Lucas e Mayara juntos">
+
+            <img
+              src="./foto.jpg"
+              alt="Lucas e Mayara juntos"
+            >
+
           </div>
-          <p class="quote">“If you want me,<br>if you need me,<br>I'm yours ❤️”</p>
-          <p class="signature">Com amor, Lucas ❤️</p>
+
+
+          <p class="quote">
+            “If you want me,<br>
+            if you need me,<br>
+            I'm yours ❤️”
+          </p>
+
+
+          <p class="signature">
+            Com amor, Lucas ❤️
+          </p>
+
         </section>
+
       </div>
+
     </section>
+
   </main>
 
-  <footer>Lucas ❤️ Mayara · Para sempre é muito pouco.</footer>
-  <script src="script.js"></script>
+
+  <!-- RODAPÉ -->
+
+  <footer>
+    Lucas ❤️ Mayara · Para sempre é muito pouco.
+  </footer>
+
+
+  <!-- JavaScript -->
+  <script src="./script.js"></script>
+
 </body>
+
 </html>
