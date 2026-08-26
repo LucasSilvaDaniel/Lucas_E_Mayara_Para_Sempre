@@ -841,3 +841,13 @@ footer {
     height: clamp(350px, 65vh, 550px);
   }
 }
+
+img,video{max-width:100%;height:auto}
+button{max-width:100%;white-space:normal}
+.hero,.story,.gallery-section,.timeline,.section-wrap{overflow:hidden}
+@media (max-width:768px){
+ h1{font-size:clamp(2.2rem,10vw,3.5rem)}
+ .photo-card{width:min(88vw,340px)}
+ .counter{padding:16px}
+ button{width:100%}
+}
