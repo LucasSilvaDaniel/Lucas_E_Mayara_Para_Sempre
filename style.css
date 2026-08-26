@@ -54,9 +54,14 @@ main {
 ======================================== */
 
 body.intro-active {
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  /* Evita rolagem quando o conteúdo cabe na tela, mas nunca
+     esconde nada: se o conteúdo for mais alto que a janela,
+     ele fica alcançável rolando, em vez de cortado. */
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .hero {
@@ -471,11 +476,13 @@ button:disabled {
 ======================================== */
 
 .gallery-section {
+  width: 100%;
   margin: 0 auto 100px;
 }
 
 .gallery-shell {
   width: 100%;
+  max-width: 100%;
 
   position: relative;
 
@@ -483,10 +490,13 @@ button:disabled {
 
   align-items: center;
   justify-content: center;
+  gap: 14px;
 }
 
 .gallery-viewport {
   width: min(100%, 700px);
+  min-width: 0;
+  flex: 1 1 auto;
 
   overflow: hidden;
 
@@ -554,6 +564,7 @@ button:disabled {
 .gallery-arrow {
   width: 54px;
   height: 54px;
+  flex: 0 0 54px;
 
   padding: 0;
 
@@ -563,21 +574,12 @@ button:disabled {
 
   place-items: center;
 
-  position: absolute;
+  position: static;
 
   z-index: 3;
 
   font-size: 2.4rem;
-
   line-height: 1;
-}
-
-.gallery-arrow.left {
-  left: max(-70px, -6vw);
-}
-
-.gallery-arrow.right {
-  right: max(-70px, -6vw);
 }
 
 /* ========================================
@@ -730,6 +732,92 @@ footer {
 }
 
 /* ========================================
+   TELAS COM POUCA ALTURA
+   (monitores largos, notebooks, celular
+   deitado) — evita que o conteúdo da tela
+   inicial fique mais alto que a janela.
+======================================== */
+
+@media (max-height: 960px) {
+
+  .hero {
+    padding-block: clamp(14px, 3vh, 28px);
+  }
+
+  .photo-card.hero-photo {
+    width: clamp(120px, 18vh, 240px);
+    margin-bottom: clamp(10px, 2vh, 20px);
+  }
+
+  .eyebrow {
+    margin-bottom: 4px;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 6vh, 3.2rem);
+  }
+
+  .hero h2 {
+    margin: 8px 0 14px;
+  }
+
+  .counter {
+    padding: clamp(8px, 1.6vh, 14px) 26px;
+    margin-bottom: clamp(10px, 2vh, 18px);
+  }
+
+  .counter strong {
+    font-size: clamp(1.5rem, 5vh, 2.4rem);
+  }
+
+  #startButton {
+    padding: clamp(10px, 2vh, 15px) 26px;
+  }
+}
+
+@media (max-height: 600px) {
+
+  .hero {
+    padding-block: 10px;
+  }
+
+  .photo-card.hero-photo {
+    width: clamp(90px, 15vh, 150px);
+    margin-bottom: 8px;
+  }
+
+  .eyebrow {
+    display: none;
+  }
+
+  h1 {
+    font-size: clamp(1.4rem, 5vh, 2rem);
+  }
+
+  .hero h2 {
+    margin: 4px 0 8px;
+    font-size: 0.8rem;
+  }
+
+  .counter {
+    padding: 8px 20px;
+    margin-bottom: 10px;
+  }
+
+  .counter strong {
+    font-size: clamp(1.2rem, 4vh, 1.6rem);
+  }
+
+  .counter span {
+    font-size: 0.75rem;
+  }
+
+  #startButton {
+    padding: 8px 22px;
+  }
+}
+
+/* ========================================
    TABLET
 ======================================== */
 
@@ -762,8 +850,6 @@ footer {
   }
 
   .gallery-arrow {
-    position: static;
-
     flex: 0 0 46px;
 
     width: 46px;
@@ -777,8 +863,6 @@ footer {
   }
 
   .gallery-viewport {
-    width: calc(100% - 112px);
-
     border-radius: 22px;
   }
 
@@ -815,6 +899,7 @@ footer {
 
   .gallery-shell {
     display: block;
+    position: relative;
   }
 
   .gallery-viewport {
@@ -823,10 +908,13 @@ footer {
 
   .gallery-arrow {
     position: absolute;
+    z-index: 4;
 
     top: 50%;
 
     transform: translateY(-50%);
+
+    background: rgba(22, 11, 18, 0.55);
   }
 
   .gallery-arrow.left {
@@ -842,12 +930,43 @@ footer {
   }
 }
 
-img,video{max-width:100%;height:auto}
-button{max-width:100%;white-space:normal}
-.hero,.story,.gallery-section,.timeline,.section-wrap{overflow:hidden}
-@media (max-width:768px){
- h1{font-size:clamp(2.2rem,10vw,3.5rem)}
- .photo-card{width:min(88vw,340px)}
- .counter{padding:16px}
- button{width:100%}
+/* ========================================
+   SEGURANÇA GLOBAL DE RESPONSIVIDADE
+======================================== */
+
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* ========================================
+   TELAS BEM PEQUENAS (celulares estreitos)
+======================================== */
+
+@media (max-width: 380px) {
+
+  .counter {
+    padding: 14px 16px;
+  }
+
+  .versus {
+    gap: 12px;
+  }
+
+  .versus > div {
+    min-width: 90px;
+  }
+
+  .versus strong {
+    font-size: 1.9rem;
+  }
+
+  button {
+    width: 100%;
+  }
 }
